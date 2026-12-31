@@ -925,9 +925,11 @@ function start(i){forget();view=.2;cur=save.i=i;save.seen=[...new Set([...(save.
  pours=[];Rg.fill(0);hX.fill(H);hZ.fill(H);wX.fill(0);wZ.fill(0);warp();mould(F);heap(F);V0=F.top||F.cut?volume(hull(F.cut)):1;B=[];slices.forEach(killPiece);parked.forEach(killPiece);curls.forEach(killCurl);slices=[];parked=[];curls=[];if(st.sl){killPiece(st.sl);st.sl=null}
  Object.assign(st,{p:0,tp:0,lanes:null,queue:null,over:false,frames:[],cuts:0,news:0,got:[0,0,0],rows:{x:[],z:[]},thin:9,sd:.5,A:null,q:null,old:null,mh:H});alive=true;setPlanes(hull(F.cut));off={x:0,z:-L/2-5};hop=0;slab.visible=false;Object.assign(cm,{taz:.2,tel:.76,tzm:1,to:null});cm.az=((cm.az+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
  hide();$('end').hidden=true;$('bar').hidden=$('turn').hidden=$('hint').hidden=$('left').hidden=$('count').hidden=false;meter();coach=save.coach===2&&save.v===2?0:1;st.th=0;st.shown=-1;setTool(0);if(!coach&&!save.done.includes(cur)&&save.done.length<3)say(GOAL)}
-function setTool(t){if(st.p>.001&&!st.over&&st.tool===1&&st.stage==='chop')st.p=0;if(st.p>.001&&!st.over){st.queue=t;st.tp=1;return}
- if(t!==st.tool){hurry();dirty=true}
- st.tool=t;st.queue=null;hintN=0;menu(false);tell(t===1&&!pending().length?3:t===1&&(save.told||[]).includes(1)?4:t);label();[0,1,2].forEach(i=>$('t'+i).setAttribute('aria-pressed',i===t));st.A=null;prep()}
+const light=t=>[0,1,2].forEach(i=>$('t'+i).setAttribute('aria-pressed',i===t)),unslice=()=>{killPiece(st.sl);st.sl=null;st.frames.length=st.old.f;setPlanes(st.old.P)};let swapT=0;
+function setTool(t){if(st.p>.001&&!st.over&&st.tool===1&&st.stage==='chop')st.p=0;if(st.p>.001&&!st.over){st.queue=t;st.tp=1;light(t);label();return}
+ if(st.sl&&!st.over)unslice();
+ if(t!==st.tool){hurry();dirty=true;swapT=performance.now()}
+ st.tool=t;st.queue=null;hintN=0;menu(false);tell(t===1&&!pending().length?3:t===1&&(save.told||[]).includes(1)?4:t);label();light(t);st.A=null;prep()}
 function sweep(){for(const b of B){b.sw=1;b.still=0;b.v.y=rnd(1)}for(const c of curls)if(c.free)c.sw=1;for(const s of slices)s.td=12}
 const cutRidge=()=>st.tool>0&&CC().w&&st.lv>.05?(st.dir.z?1:2):0;
 const flatten=ok=>{const g=cutRidge();for(let k=0;k<nz;k++)for(let i=0;i<nx;i++){const j=k*nx+i;if(Hc[j]>st.lv&&ok(mx[i],mz[k])){Hc[j]=st.lv;Rg[j]=g;dirty=true}}};
@@ -1003,8 +1005,8 @@ const PULL=.68,ease=x=>x*x*(3-2*x);
 function stroke(f,deep,top){if(f<PULL){const s=f/PULL;return{on:true,s,t:lerp(-1,1,s*(.55+.45*s)),y:deep+(1-Math.min(1,s*7))*.12}}
  const q=(f-PULL)/(1-PULL),up=ease(clamp(q/.35,0,1))*(1-ease(clamp((q-.75)/.25,0,1)));return{on:false,s:1,t:lerp(1,-1,ease(clamp((q-.2)/.65,0,1))),y:lerp(deep,top,up)}}
 function work(dt){if(st.over||!alive)return;
- const live=!!ptr&&ptr.m==='cut',chop=st.tool===1&&st.stage==='chop',craft=save.cut===1,max=chop?(craft?5:9)/st.lines.length*lerp(1,F.speed,.6):[1.5,.75,.85][st.tool]*F.speed*(st.tool===0&&CC().slow||CC().speed)*(st.q&&st.q.go?6:live?2+1.5*(st.tp-st.p):1+.7*clamp(st.tp-st.p,0,1)),snap=craft&&st.tool<2?0:F.snap;let gap=st.tp-st.p,d;
- if(snap&&!chop&&st.tp<1&&gap<snapAt)d=0;else{d=clamp(gap*(1-Math.exp(-F.grip*(st.q&&st.q.go?4:live?1.8:1)*dt)),0,max*dt*(snap?2.2:1));if(snap&&d>0&&gap<snap*.5)snapAt=snap*rnd(.5,1.6)}
+ const live=!!ptr&&ptr.m==='cut',rush=st.queue!==null||!!st.q&&st.q.go,chop=st.tool===1&&st.stage==='chop',craft=save.cut===1,max=chop?(craft?5:9)/st.lines.length*lerp(1,F.speed,.6):[1.5,.75,.85][st.tool]*F.speed*(st.tool===0&&CC().slow||CC().speed)*(rush?6:live?2+1.5*(st.tp-st.p):1+.7*clamp(st.tp-st.p,0,1)),snap=craft&&st.tool<2?0:F.snap;let gap=st.tp-st.p,d;
+ if(snap&&!chop&&st.tp<1&&gap<snapAt)d=0;else{d=clamp(gap*(1-Math.exp(-F.grip*(rush?4:live?1.8:1)*dt)),0,max*dt*(snap?2.2:1));if(snap&&d>0&&gap<snap*.5)snapAt=snap*rnd(.5,1.6)}
  const v=d/dt/max;st.p=Math.min(1,st.p+d);if(st.tp-st.p<.004)st.p=Math.max(st.p,st.tp);
  let cutting=false;const D=st.dir;wobV-=d*F.sq*rnd(1,5);
  if(st.tool===0){const mh=st.mh,N=Math.max(1,Math.round(mh/.55)),u=st.p*(N-1+PULL),i=Math.min(N-1,Math.floor(u)),k=craft?stroke(u-i,mh*(1-(i+1)/N),mh+.3):null,y=k?mh*(1-(i+(k.on?k.s:1))/N):(mh+.5)*(1-st.p);st.y=k?k.y:y;st.k=k;const s=st.sl;if(s){cutting=k?k.on:y<mh;if(!toy.knock&&!toy.out&&!toy.own&&cutting&&y<toy.y+TR&&Math.abs(st.n.x*toy.x+st.n.z*toy.z-st.d)<TR*.8){toy.knock=true;S.play(S.thk,.3,2.6);S.note(1320,.05);buzz(15)}if(k&&!k.on&&st.kon)exit();st.kon=k&&k.on;s.lean=clamp((mh-y)/mh,0,1)*.1;s.mt.my.uKnife.value=y;s.mt.my.uLean.value=s.lean;
@@ -1146,14 +1148,14 @@ function album(){jobs.length=0;S.scrape(0,0);$('found').classList.remove('on');$
 $('mok').onclick=()=>{S.init();endMix()};$('alb').onclick=album;$('close').onclick=shut;[0,1].forEach(i=>$('tb'+i).onclick=()=>{S.init();S.play(S.pick(S.clk),.12,1.2);turnTo(i)});
 $('next').onclick=()=>{S.init();const o=after();if(o===undefined||st.news===1)album();else start(o)};$('again').onclick=()=>start(cur);
 /* pressing Cube again changes the size */
-function resize(){save.size=(save.size+1)%3;if(!(save.told=save.told||[]).includes(4))save.told.push(4);store();hurry();setTool(1);label();S.play(S.pick(S.clk),.25,[1.5,1.05,.75][save.size]);buzz(8);say(finest()<step()?'Chopped parts stay small.':SIZE[save.size]+' cubes')}
-[0,1,2].forEach(i=>$('t'+i).onclick=()=>{S.init();if(i===1&&st.tool===1&&st.queue===null&&!st.over)resize();else setTool(i)});
+function resize(){save.size=(save.size+1)%3;if(!(save.told=save.told||[]).includes(4))save.told.push(4);store();hurry();setTool(1);label();S.play(S.pick(S.clk),.25,[1.5,1.05,.75][save.size]);buzz(8);say(finest()<step()?'Chopped parts stay small.':SIZE[save.size]+' cubes'+['','. Tap again for large.','. Tap again for small.'][save.size])}
+[0,1,2].forEach(i=>$('t'+i).onclick=()=>{S.init();if(i===1&&st.tool===1&&st.queue===null&&!st.over){if(performance.now()-swapT>450)resize()}else setTool(i)});
 const sq=(n,w,g)=>{let o='';for(let i=0;i<n*n;i++)o+=`<rect x="${2+i%n*(w+g)}" y="${2+(i/n|0)*(w+g)}" width="${w}" height="${w}" rx="${1+w*.1}"/>`;return o},SQ=[sq(3,5.2,2.2),sq(2,8.8,2.4),sq(1,20,0)];
 for(const i of['bar','turn','alb'])$(i).addEventListener('pointerdown',()=>{flow=0});
 const menu=o=>{$('cuts').hidden=!o;$('blade').setAttribute('aria-expanded',o)};
 const ICON=['<path d="M2.500 6c3 5 7 8 12.200 9.200"/><path d="M16 11.200l-2.400 8M17.500 16l4 1"/>','<path d="M2 20l4-7 3 3zM6 13l9-9 4 4-10 8M13 6l4 4"/>','<path d="M3 9v7l2 3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 2 3V9zM2 5h20v4H2z"/>','<path d="M4 19V6h16v13M8 3.500h8V6H8z"/><path d="M4 19h16" stroke-width="1"/>'];
 const PICON=['<path d="M5 4h14v5H5zM4 13h16M12 13v7"/>','<path d="M9 4h6v5H9zM8 13h8M12 13v7"/>','<path d="M5 3h14v5H5zM4 13q2-3 4 0t4 0 4 0 4 0M12 15v6"/>',ICON[3]];
-function label(){CUT.forEach((c,i)=>{const b=$('c'+i),n=st.tool===2?c.pn:c.n;b.setAttribute('aria-label',n);b.lastElementChild.textContent=n;b.firstElementChild.innerHTML=(st.tool===2?PICON:ICON)[i];if(i===save.cut){$('blade').innerHTML=b.firstElementChild.outerHTML;$('blade').setAttribute('aria-label','Blade: '+n)}});const on=st.tool===1;$('t1').innerHTML='Cube'+(on?`<svg viewBox="0 0 24 24" aria-hidden="true">${SQ[save.size]}</svg>`:'');$('t1').setAttribute('aria-label',on?`Cube, ${SIZE[save.size].toLowerCase()}. Press to change the size`:'Cube')}
+function label(){const t=st.queue??st.tool;CUT.forEach((c,i)=>{const b=$('c'+i),n=t===2?c.pn:c.n;b.setAttribute('aria-label',n);b.lastElementChild.textContent=n;b.firstElementChild.innerHTML=(t===2?PICON:ICON)[i];if(i===save.cut){$('blade').innerHTML=b.firstElementChild.outerHTML;$('blade').setAttribute('aria-label','Blade: '+n)}});const on=t===1;$('t1').innerHTML='Cube'+(on?`<svg viewBox="0 0 24 24" aria-hidden="true">${SQ[save.size]}</svg>`:'');$('t1').setAttribute('aria-label',on?`Cube, ${SIZE[save.size].toLowerCase()}. Press to change the size`:'Cube')}
 $('cuts').innerHTML=CUT.map((c,i)=>`<button id="c${i}" aria-label="${c.n}"><svg viewBox="0 0 24 24">${ICON[i]}</svg><span>${c.n}</span></button>`).join('');
 function setCut(i,snd){save.cut=i;store();CUT.forEach((c,j)=>$('c'+j).setAttribute('aria-pressed',i===j));label();knife.position.y+=snd?.5:0;if(st.p===0&&alive&&!st.over)prep();if(!snd)return;S.init();
  if(i===1)for(let k=0;k<4;k++)S.play(S.pick(S.crk),.3,1.7,.2,k*.055);else if(i===3)S.note(196,.14);else if(i===0){S.note(2350,.035);S.note(3170,.02)}else S.play(S.thk,.4,1.5)}
@@ -1186,12 +1188,12 @@ const busy=()=>!!st.sl||(st.p>0&&!(st.tool===1&&st.stage==='chop'));
 const reach=y=>st.tool===1&&st.stage==='chop'?innerHeight*[.05,.07,.1][save.size]*st.lines.length:Math.max(64,Math.min(innerHeight*[.17,.24,.28][st.tool],(innerHeight-y)*.42));
 /* finger lifted: a cut that has touched the soap always runs to the end, one that has not is taken back */
 function settle(){if(st.over||!alive)return;
- if(st.tool===0){if(!st.sl)return;if(st.y<st.mh||st.tp>.11)st.tp=1;else{killPiece(st.sl);st.sl=null;st.frames.length=st.old.f;setPlanes(st.old.P);prep()}return}
+ if(st.tool===0){if(!st.sl)return;if(st.y<st.mh||st.tp>.11)st.tp=1;else{unslice();prep()}return}
  if(!(st.tp>0))return;
  if(st.tool===1&&st.stage==='chop'){const N=st.lines.length;st.tp=clamp(Math.max(1,Math.ceil(st.p*N-.02),Math.round(st.tp*N))/N,st.p,1)}
  else if(st.z>st.a0||st.tp>.11)st.tp=1;else{st.lanes=null;prep()}}
 cv.addEventListener('pointerdown',e=>{S.init();menu(false);if(ptr&&ptr.m==='cut'&&!e.isPrimary&&e.pointerId!==ptr.id)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}
- fing.set(e.pointerId,{x:e.clientX,y:e.clientY});if(fing.size>1){ptr=null;pinch=0;return}
+ if(e.isPrimary)fing.clear();fing.set(e.pointerId,{x:e.clientX,y:e.clientY});if(fing.size>1){ptr=null;pinch=0;return}
  const h=st.over?null:hit(e);
  if(home){ptr={id:e.pointerId,x:e.clientX,y:e.clientY,h:null,on:false,can:false,m:'rest'};return}
  /* the whole screen works the blade: down cuts, the other ways place it. Only the wheel turns the soap */
