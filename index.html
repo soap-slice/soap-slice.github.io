@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Soap slice ASMR</title>
-<meta name="claude:search" content="A 3D soap cutting ASMR game played by touch or mouse. Slide sideways to place the blade and swipe down to slice the soap, chop it into falling cubes or peel it into curls. Four blades change the cut and the sound: a katana, a moon blade, a crinkle cutter and a wire. Twenty-four soaps each have their own shape, texture, resistance and synthesised sound, from jelly to brittle ice. Each hides a picture that changes from slice to slice and plays back as a short animation, and a small toy to find and collect.">
+<meta name="claude:search" content="A 3D soap cutting ASMR game played by touch or mouse. Slide sideways to place the blade and swipe down to slice the soap, chop it into falling cubes or peel it into curls. Four blades change the cut and the sound: a katana, a moon blade, a crinkle cutter and a wire. Thirty-two soaps each have their own shape, texture, resistance and synthesised sound, from jelly to brittle ice. Each hides a picture that changes from slice to slice and plays back as a short animation, and a small toy to find and collect.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -170,17 +170,17 @@ const SOAPS=[
  {n:'Gingerbread',end:'A gingerbread man was waving',skin:'#b5692e',c:['#d9975a','#8a4a1f','#fffaf0','#e8364a','#3f9e57'],g:'#2c5a6e',ink:'#ffffff',
   f:{label:'Spiced cookie, sugar icing',v:'ginger',top:[.65,-7,0,0],shell:.075,t1:[.013,18,0,0],t2:[0,0,0,.12],rough:.8,env:.25,speed:.95,grip:22,snap:.022,crumb:1,cs:1.35,bounce:.12,fric:10,sq:0,den:30,gain:.72,clk:1.2,thk:[1,.9],rub:[380,1100,.8,.2]}},
  {n:'Sparkler',end:'Fireworks were blooming',skin:'#171a3d',c:['#1d2150','#ffce4f','#ff5fa8','#38d6d0','#fff6df'],g:'#c3bee4',ink:'#23264f',
-  f:{label:'Dark velvet, bright sparks',v:'spark',cut:[3,1.19,0],top:[.3,-2,.8,0],t1:[.006,22,0,0],t2:[0,0,0,.08],rough:.7,env:.35,speed:.9,grip:12,snap:0,crumb:.25,cs:.7,bounce:.12,fric:9,sq:.08,den:14,gain:.62,clk:1.2,thk:[.75,.9],rub:[900,2100,.4,.12]}},
+  f:{label:'Dark velvet, bright sparks',v:'spark',cut:[3,1.19,0],top:[.3,-2,.8,0],t1:[.006,22,0,0],t2:[0,0,0,.08],rough:.7,env:.35,speed:.9,grip:12,snap:0,crumb:.25,cs:.7,bounce:.12,fric:9,sq:.08,den:14,gain:1.05,clk:1.2,thk:[.75,.9],rub:[900,2100,.4,.12]}},
  {n:'Knit',end:'A sheep was jumping over',skin:'#3f5f93',c:['#6f92c4','#fff6e6','#363a55','#c98a52','#7fae6b'],g:'#e4dac8',ink:'#2c456f',
-  f:{label:'Cozy knitted wool',v:'wool',soft:1,wide:1,top:[.24,-8,0,0],t1:[.012,30,0,0],t2:[0,0,0,.08],rough:1,env:.16,speed:.8,grip:8,snap:0,crumb:.1,cs:.6,bounce:.06,fric:13,sq:.35,den:12,gain:.8,clk:1.3,thk:[.6,.6],rub:[300,700,.4,.03]}},
+  f:{label:'Cozy knitted wool',v:'wool',soft:1,wide:1,top:[.24,-8,0,0],t1:[.012,30,0,0],t2:[0,0,0,.08],rough:1,env:.16,speed:.8,grip:8,snap:0,crumb:.1,cs:.6,bounce:.06,fric:13,sq:.35,den:12,gain:1.05,clk:1.3,thk:[.6,.6],rub:[300,700,.4,.03]}},
  {n:'Gelato',end:'A palm tree was swaying',skin:'#eadff2',c:['#f1e8f8','#5a49b0','#2c9c5c','#b0703c','#ffd84d'],g:'#ffd84d',ink:'#43348c',
   f:{label:'Frosty rolled ice cream',v:'gelato',soft:1,cut:[4,1.19,0],top:[.5,-2,.62,0],t1:[.007,11,0,0],t2:[0,0,0,.05],rough:.5,env:.4,speed:.85,grip:10,snap:0,crumb:.06,cs:.8,bounce:.05,fric:13,sq:.12,den:14,gain:.66,clk:1.2,thk:[.7,1],rub:[620,1500,1.1,.14]}},
  {n:'Gummy',end:'A caterpillar was crawling',skin:'#c884d2',c:['#ff5fae','#48bcff','#ffe14a','#5ac43c','#2a2140'],g:'#cdec8b',ink:'#2b3f86',
   f:{label:'Sugar-dusted gummy',v:'gummy',wide:1,top:[.26,-9,0,0],shell:.045,t1:[.012,30,0,0],t2:[0,.12,.6,.06],rough:.35,env:.7,speed:.85,grip:9,snap:.004,crumb:.6,cs:.5,bounce:.5,fric:6,sq:.9,den:22,gain:.62,clk:1.2,thk:[.85,.9],rub:[1500,3000,.3,.12]}},
  {n:'Coconut',end:'A crab was dancing',skin:'#7a4c2b',c:['#fffaf0','#f2552c','#ffdc9e','#2b1a16','#37b6c9'],g:'#84d0cb',ink:'#4a2c17',
-  f:{label:'Rough shell, snowy flesh',v:'coco',cut:[2,1.19,1.5],top:[1.5,-4,1.3,1.64],shell:.1,t1:[.01,22,0,0],t2:[0,0,0,.05],rough:.7,env:.3,speed:.9,grip:20,snap:.022,crumb:.5,cs:.9,bounce:.2,fric:9,sq:0,den:20,gain:.68,clk:1.3,thk:[1.3,.9],rub:[460,1500,.6,.16]}},
+  f:{label:'Rough shell, snowy flesh',v:'coco',cut:[2,1.19,1.5],top:[1.5,-4,1.3,1.64],shell:.1,t1:[.01,22,0,0],t2:[0,0,0,.05],rough:.7,env:.3,speed:.9,grip:20,snap:.022,crumb:.5,cs:.9,bounce:.2,fric:9,sq:0,den:15,gain:.8,clk:1.4,thk:[1.5,.8],rub:[780,2300,.35,.17]}},
  {n:'Squish',end:'A snail was gliding along',skin:'#7a4df0',c:['#ffb347','#7a4df0','#ffe9c7','#ff6f91','#3b1f5c'],g:'#ffd2ac',ink:'#4a2a9c',
-  f:{label:'Soft skin, gooey heart',v:'squish',soft:1,wide:1,top:[1.2,-4,1.7,2.55],shell:.11,t1:[.002,4,0,0],t2:[0,0,0,0],rough:.42,env:.55,speed:.78,grip:5,snap:0,crumb:0,cs:.7,bounce:.4,fric:9,sq:1,den:9,gain:.9,clk:1.2,thk:[.5,.9],rub:[300,700,.6,.03]}}];
+  f:{label:'Soft skin, gooey heart',v:'squish',soft:1,wide:1,top:[1.2,-4,1.7,2.55],shell:.11,t1:[.002,4,0,0],t2:[0,0,0,0],rough:.42,env:.55,speed:.78,grip:5,snap:0,crumb:0,cs:.7,bounce:.4,fric:9,sq:1,den:13,gain:.85,clk:1.2,thk:[.5,.5],rub:[340,900,.4,.05]}}];
 let F=SOAPS[0].f;
 
 /* ---------- Save ---------- */
@@ -287,8 +287,9 @@ const S={ctx:null,ask:-1e9,lock:0,seenT:-1,seenN:0,tries:0,
   G.wool=()=>[many(12,rubb(.022,.04,.06,.1,3.6)),many(8,rubb(.018,.03,.12,.2,3.8)),many(8,thud(75,115,34,1.8,.035))];
   G.gelato=()=>[[...many(8,slide([900,1500,1050],.95,.26,.95,gate(40,58,.85))),...many(5,ticks(9,.13,900,1500,330,.4,.75))],[...many(6,slide([700,1150,820],.95,.32,1.05,gate(30,42,.8))),...many(3,ticks(10,.16,800,1300,300,.35,.8))],many(8,thud(120,180,38,2,.07))];
   G.gummy=()=>[[...many(7,ticks(16,.11,1500,2500,430,.5,.62)),...many(6,plop(150,230,.13,1))],[...many(5,ticks(18,.15,1300,2200,380,.42,.6)),...many(4,wob(150,230,.14,.55))],many(8,plop(110,170,.15,.9))];
-  G.coco=()=>[[...many(9,slide([420,700,520],.5,.16,1.25,gate(74,98,.92))),...many(6,crack(540,.13,.045))],many(8,slide([900,1300,800],.8,.2,.7,gate(60,84,.8))),many(8,thud(430,610,40,.6,.12)),many(6,crack(460,.12,.05))];
-  G.squish=()=>[[...many(7,slide([210,390,190],.5,.4,1.7)),...many(5,plop(95,150,.2,.8))],many(8,slide([170,300,160],.55,.46,1.8)),many(8,plop(65,100,.18,.8))];
+  const tok=(f0,f1,d,g)=>()=>{const a=rnd(f0,f1),n=lpn(.5),b=rnd(1.5,1.62),c=rnd(2.25,2.5);return mk(d,t=>g*at(t,.001)*Math.min(1,(d-t)*80)*(exp(-t*52)*sin(TAU*a*t)+.45*exp(-t*85)*sin(TAU*a*b*t)+.3*exp(-t*130)*sin(TAU*a*c*t)+.5*exp(-t*36)*sin(TAU*a*.5*t)+n()*1.1*exp(-t*330)))};
+  G.coco=()=>[[...many(9,ticks(6,.11,560,1350,105,.35,1.3)),...many(5,tok(600,900,.1,.6))],many(8,riffle(46,70,.13,250,.42,2.3)),many(8,tok(740,1120,.12,.95)),many(6,tok(430,560,.17,1))];
+  G.squish=()=>[[...many(11,()=>slide([rnd(170,480),rnd(340,1150),rnd(150,520)],rnd(.3,.75),rnd(.16,.4),1.25,gate(8,24,rnd(.65,.92)),drops(2+(rnd(5)|0),170,560,rnd(.45,.8)))()),...many(5,()=>ticks(3+(rnd(5)|0),rnd(.1,.2),240,820,130,.16,1.2)()),...many(8,()=>plop(rnd(75,150),rnd(160,330),rnd(.1,.24),rnd(.5,.85))())],many(10,()=>slide([rnd(140,360),rnd(260,760),rnd(130,330)],rnd(.35,.7),rnd(.22,.5),1.45,gate(5,13,rnd(.5,.8)),drops(2+(rnd(4)|0),130,420,rnd(.4,.7)))()),many(8,plop(65,130,.18,.8))];
   [this.crk,this.soft,this.clk,this.hit]=G[F.v]();
   /* three round pops for the toys that are put together, a warm puff when they become one, a small tap for the shelf */
   if(!this.pops){this.pops=[185,220,262].map(a=>{const n=lpn(.1);return mk(.17,t=>at(t,.007)*Math.min(1,(.17-t)*50)*exp(-t*24)*(.85*sin(TAU*(a*t+a*2.6*t*t))+n()*.9*exp(-t*70)))});
@@ -1339,6 +1340,7 @@ function setLook(i){const s=SOAPS[i],f=s.f;U.uKind.value=i;s.c.forEach((c,j)=>U.
 function glow(g){const w=180,h=390,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),b=new T.Color(g),hi=b.clone().lerp(new T.Color('#fff3e4'),.2),lo=b.clone().multiplyScalar(.86);
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const d=Math.hypot((i/w-.5)*1.15,(j/h-.44)*1.25),t=clamp(d/.42,0,1),u=clamp((d-.3)/.5,0,1),e=1-t*t*(3-2*t),q=u*u*(3-2*u),k=(j*w+i)*4,n=Math.random()-.5;['r','g','b'].forEach((p,o)=>im.data[k+o]=255*(b[p]+(hi[p]-b[p])*e+(lo[p]-b[p])*q)+n*1.6);im.data[k+3]=255}
  x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t}
+function tint(){const e=document.createElement('i');e.style.cssText='position:fixed;left:0;right:0;bottom:0;height:4px;z-index:9;pointer-events:none;background:var(--g)';document.body.appendChild(e);setTimeout(()=>e.remove(),900)}
 function start(i){forget();view=.2;save.size=0;cur=save.i=i;save.seen=[...new Set([...(save.seen||[]),...save.done,i])];store();const s=SOAPS[i];F=s.f;setLook(i);S.bank();if(U.uStamp.value)U.uStamp.value.dispose();U.uStamp.value=stamp(s.n);
  const r=document.documentElement.style;r.setProperty('--g',s.g);r.setProperty('--ink',s.ink);r.setProperty('--on',s.ink==='#ffffff'?s.g:'#ffffff');
  $('name').textContent=s.n;floorM.color.copy(lin(s.g).multiplyScalar(.12));if(scene.background)scene.background.dispose();scene.background=glow(s.g);motes.material.color.set(s.ink==='#ffffff'?'#ffffff':'#fffaf0');hemi.groundColor.copy(lin(s.g));
@@ -1552,7 +1554,7 @@ const pics=[],toyPic=i=>{const n=200,sc=new T.Scene();sc.environment=scene.envir
  const x=k.getContext('2d'),im=x.getImageData(0,0,n*2,n*2),p=im.data;for(let q=3;q<p.length;q+=4){const v=p[q];if(v&&v<255)for(let e=1;e<4;e++)p[q-e]=Math.min(255,p[q-e]*255/v)}x.putImageData(im,0,0);return pics[i]=k};
 /* the first shelf opens soap by soap, each next one opens when all the toys of the one before are found */
 const shelves=()=>{let k=1;while(k*SHELF<SOAPS.length&&SOAPS.some((_,i)=>crew(i)===k&&can(i)))k++;return k},opens=k=>SOAPS.some((_,i)=>crew(i)===k+1&&!(save.seen||[]).includes(i)),can=i=>i<SHELF||owned(crew(i)-1)>=SET||i===cur||save.done.includes(i)||(save.seen||[]).includes(i);
-let shown_=0;const shut=()=>$('album').hidden=true,after=()=>SOAPS.map((_,j)=>(cur+1+j)%SOAPS.length).find(i=>!save.done.includes(i)&&can(i));
+let shown_=0;const shut=()=>{$('album').hidden=true;tint()},after=()=>SOAPS.map((_,j)=>(cur+1+j)%SOAPS.length).find(i=>!save.done.includes(i)&&can(i));
 const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e},known=i=>i===cur||save.done.includes(i)||(save.seen||[]).includes(i),bars8=k=>Array.from({length:SHELF},(_,i)=>k*SHELF+i),kin=k=>TOYS.map((_,i)=>i).filter(i=>(i/SET|0)===k).sort((a,b)=>TIER[a]-TIER[b]),cap=t=>t[0].toUpperCase()+t.slice(1);
 const soapIn=(p,i,s,r)=>{const dn=save.done.includes(i),op=known(i);later(p,dn?faces:op?bars:wraps,i,dn?thumb:op?whole:parcel,s,r)},toyIn=(p,i,s,r)=>later(p,pics,i,toyPic,s,r),tock=()=>S.play(S.tap,.16);
 /* the soap for the big button: on the page of a collection it is always one of that collection */
@@ -1670,9 +1672,9 @@ const spin=k=>{S.init();cm.tel=.76;cm.to=flat_(cm.to===null?cm.taz:cm.to)+k*QTR;
  for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,end);b.addEventListener('contextmenu',e=>e.preventDefault())}
 function stepDial(dt){if(cm.to!==null){cm.taz+=(cm.to-cm.taz)*(1-Math.exp(-9*dt));if(Math.abs(cm.to-cm.taz)<.0015){cm.taz=cm.to;cm.to=null}}
  dialA+=(cm.taz-dialA)*(1-Math.exp(-(cm.held?45:20)*dt));const x=Math.round((.2-dialA)/DPX*4)/4;if(x===dialX)return;const n=Math.round(x/12);if(n!==tickN){if(dialX<1e8&&!home&&(cm.held||cm.to!==null)){const q=n%10===0;S.play(S.pick(S.clk),q?.2:.06,q?1.1:1.7);if(q)buzz(8)}tickN=n}dialX=x;
- const i=$('turn').children[1].firstElementChild,w=i.clientWidth/2;i.style.background=[`repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 120px) ${(w+x-2)%120-120}px 50%/calc(100% + 240px) 28px no-repeat`,`repeating-linear-gradient(90deg,color-mix(in srgb,currentColor 60%,transparent) 0 2px,transparent 2px 12px) ${(w+x-1)%12-12}px 50%/calc(100% + 24px) 14px no-repeat`].join(',');
+ const i=$('turn').children[1].firstElementChild,w=i.clientWidth/2;i.style.background=[`repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 120px) ${(w+x-2)%120-120}px 50%/calc(100% + 240px) 28px no-repeat`,`repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 60%,transparent) 0 2px,transparent 2px 12px) ${(w+x-1)%12-12}px 50%/calc(100% + 24px) 14px no-repeat`].join(',');
  $('turn').setAttribute('aria-valuenow',((Math.round((dialA-.2)*57.296)%360)+360)%360)}
-$('how').onclick=()=>{$('album').hidden=true;save.coach=0;setTool(0);if(st.over)start(cur);else{coach=1;say('')}};
+$('how').onclick=()=>{shut();save.coach=0;setTool(0);if(st.over)start(cur);else{coach=1;say('')}};
 const open=yes=>{if(!home)return;S.init();if(offer){const o=offer;offer=null;$('no').hidden=true;if(yes===false)store();else{adopt(o);cur=save.i;start(save.done.includes(cur)?after()??cur:cur)}}endHome();S.shing(save.cut);if(gift){gift=false;album()}};$('go').onclick=()=>open(true);$('no').onclick=()=>open(false);$('go').onanimationend=()=>$('go').classList.remove('hey');cv.addEventListener('click',()=>offer||open());
 const keys={};addEventListener('keydown',e=>{if(mix)return;if(home){if(['Enter',' ','ArrowDown'].includes(e.key)){e.preventDefault();open()}return}if(!$('album').hidden){if(e.key==='Escape'){if($('card').hidden)shut();else hush()}return}if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
  if('123'.includes(e.key)&&!st.over)setTool(+e.key-1);
@@ -1684,6 +1686,12 @@ addEventListener('keyup',e=>{if(e.key==='ArrowDown'||e.key===' '){keys.d=0;if(!s
 const look=new T.Vector3(0,.5,0);let land_=false,dist0=12,back=0;
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;land_=w>h;const t=Math.tan(cam.fov*Math.PI/360);dist0=Math.max(4.4/(2*t*cam.aspect),7.2/(2*t),land_?0:8.6/(2*t));cam.setViewOffset(w,h,0,h*(land_?.04:.085),w,h)}
 addEventListener('resize',size);
+const RB=new T.Box3(),BB=new T.Box3(),RM=new T.Matrix4(),RI=new T.Matrix4(),RT=new T.Matrix4();
+function over_(g,x,y,z,a,tilt,bob){if(st.p>0||!parked.length)return y;g.updateWorldMatrix(true,true);RI.copy(g.matrixWorld).invert();RT.makeRotationX(tilt);RB.makeEmpty();
+ g.traverseVisible(o=>{if(!o.isMesh)return;o.geometry.boundingBox||o.geometry.computeBoundingBox();RM.multiplyMatrices(RI,o.matrixWorld).premultiply(RT);RB.union(BB.copy(o.geometry.boundingBox).applyMatrix4(RM))});
+ const c=Math.cos(a),s_=Math.sin(a);let h=0;for(let i=0;i<=28;i++)for(let j=0;j<=6;j++){const u=lerp(RB.min.x,RB.max.x,i/28),v=lerp(RB.min.z,RB.max.z,j/6),wx=x+u*c+v*s_,wz=z-u*s_+v*c;
+  for(const q of parked){const lx=wx-q.p.position.x+q.px,lz=wz-q.p.position.z+q.pz;if(Math.abs(lx)<W/2&&lz>0&&lz<L&&inside(lx,lz,q.P))h=Math.max(h,q.Hc[lookup(gz,lz)*nx+lookup(gx,lx)])}}
+ return h>.05?Math.max(y,h+.04+bob-RB.min.y):y}
 const yawTo=(g,a,e)=>{let d=(a-g.rotation.y)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;g.rotation.y+=d*e};
 let last=0,slow=0,fr=0,lastAz=9,idleV=0,flow=0,dim=false;
 function frame(now){requestAnimationFrame(frame);if(window.soapGame.hold)return;const raw=(now-last)/1000;last=now;const dt=clamp(raw,.001,.034);
@@ -1708,9 +1716,10 @@ function tick(dt,now){if(mix)return stepMix(dt,now);if(!$('album').hidden)return
   CUT.forEach(o=>o.g.visible=o===c);const gp=st.sl?st.gap||0:0,gx1=gp&&st.sl.dir.x*gp,gz1=gp&&st.sl.dir.z*gp;let y=flat?st.lv+.012+(st.p>0?0:.25+idle):st.p>0?st.y:st.mh+(home&&c.len!==3?.42+idle*4:(c.len===3?.08:.26)+(up_?.12:0)+idle*(home?3:1)),ax=0;const e2=1-Math.exp(-(st.p>0?26:10)*dt);
   if(moon){const w=k.l*.3;c.a=lerp(c.a,k.l/2+.5,1-Math.exp(-10*dt));c.fit(c.a);c.at(st.p>0?clamp(st.rk+saw*1.4,-1.12,1.12):home?.7*Math.sin(now*.0011):(st.rk>0?.22:-.22)+.12*Math.sin(now*.0015),w,Math.max(hit,1-Math.exp(-(st.p>0?34:7)*dt)))}
   else{if(!flat&&!c.wave)ax=saw*(c.tall?.45:1);const s0=lerp(c.b.scale.x,Math.max(.8,(k.l+(c.wave?0:.35))/c.len),1-Math.exp(-10*dt));c.b.scale.x=s0;if(c.wave){const li=st.lines&&st.lines[0];c.wave(s0,n.z*k.x-n.x*k.z,flat?1:st.tool===0?(st.w<0?-1:1):li&&li.n.x*n.x+li.n.z*n.z<0?-1:1)}if(c.h)c.h.position.x=c.off*s0;if(c.tall){c.y=lerp(c.y,flat?.86:Math.max(.86,st.mh+.2),e2);c.tall(c.y)}if(c.arch){c.y=lerp(c.y,flat?1.25:2.15,e2);c.arch(c.y)}}
+  y=over_(knife,k.x+off.x+gx1+n.z*ax,y,k.z+off.z+gz1-n.x*ax,Math.atan2(n.x,n.z),flat?(save.cut===3&&!st.p?-.1:-.95):0,idle);
   knife.position.set(lerp(knife.position.x,k.x+off.x+gx1+n.z*ax,eh),lerp(knife.position.y,y,eh),lerp(knife.position.z,k.z+off.z+gz1-n.x*ax,eh));yawTo(knife,Math.atan2(n.x,n.z),e2);knife.rotation.x=lerp(knife.rotation.x,flat?(save.cut===3&&!st.p?-.1:-.95):0,e2)}
  else{const D=st.dir,w=st.wd-.02,zi=st.z+rest();sB.scale.x=scr.userData.w.scale.x=w;scr.userData.wave(w,st.wq);const rb=save.cut===1&&st.tool===2;scr.userData.r.visible=rb;scr.userData.r.scale.x=w/1.18;sB.visible=save.cut!==2&&!rb;scr.userData.w.visible=save.cut===2;sH.visible=!rb;sH.material=save.cut===1?walnut:beech;sH.scale.y=w+.06;scr.rotation.x=-.62;yawTo(scr,Math.atan2(D.x,D.z),e);
-  scr.position.set(lerp(scr.position.x,off.x+D.x*zi+D.z*st.wq,eh),lerp(scr.position.y,st.lv+.012+(st.p>0?0:.25+idle),eh),lerp(scr.position.z,off.z+D.z*zi-D.x*st.wq,eh))}
+  scr.position.set(lerp(scr.position.x,off.x+D.x*zi+D.z*st.wq,eh),lerp(scr.position.y,over_(scr,off.x+D.x*zi+D.z*st.wq,st.lv+.012+(st.p>0?0:.25+idle),off.z+D.z*zi-D.x*st.wq,Math.atan2(D.x,D.z),-.62,idle),eh),lerp(scr.position.z,off.z+D.z*zi-D.x*st.wq,eh))}
  shake*=Math.exp(-14*dt);back=lerp(back,st.over?0:Math.min(3,parked.length),1-Math.exp(-4*dt));wide=lerp(wide,save.cut===1&&!scrapes()&&!st.over?.14:0,1-Math.exp(-4*dt));const r=dist0*cm.zm*(1+.16*back+wide);look.set(-Math.sin(cm.az)*.55*Math.min(1,back),.5,-Math.cos(cm.az)*.55*Math.min(1,back));idleV=lerp(idleV,ptr||cm.held||st.p>0||home||still.matches?0:1,1-Math.exp(-1.6*dt));const fa=cm.az+idleV*.016*Math.sin(now*.00042),fe=cm.el+idleV*.011*Math.sin(now*.00031);cam.position.set(Math.sin(fa)*Math.cos(fe)*r,Math.sin(fe)*r-shake,Math.cos(fa)*Math.cos(fe)*r).add(look);cam.lookAt(look);
  stepHand(now);stepMotes(dt,now);stepToy(dt,now);stepFilm(dt,now);R.render(scene,cam)}
 size();window.soapGame={S,st,cm,CUT,barTop,press,tick,park,prep,activate,get B(){return B},get slices(){return slices},get parked(){return parked},get curls(){return curls},vol:()=>volume(),start:i=>{setHome(false);start(i)},get home(){return home},get coach(){return coach},setTool,setCut,SOAPS,TOYS,toy,save,album,draw,TIER,cam,get off(){return off}};
