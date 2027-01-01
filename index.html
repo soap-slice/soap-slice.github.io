@@ -1108,9 +1108,9 @@ const CUT=[
  {n:'Moon blade',len:4,pn:'Ribbon peeler',peel:.6,min:.05,w:0,dens:.6,gain:.6,rate:.85,rub:1.7,hi:.35,speed:1,slow:.65},
  {n:'Crinkle cutter',len:2.8,pn:'Crinkle peeler',peel:.45,min:.14,w:.034,dens:.9,gain:.7,rate:.8,rub:1.6,hi:.45,speed:.85},
  {n:'Wire',len:3,pn:'Wire',peel:9,min:.035,w:0,ice:1.45,dens:.3,gain:.5,rate:1.1,rub:2.4,speed:1.25},
- {n:'Rose peeler',len:3,pn:'Rose peeler',only:2,need:0,peel:.45,one:1,min:.08,w:0,dens:.5,gain:.62,rate:.85,rub:1.8,hi:.35,speed:1},
- {n:'Soap harp',len:3,pn:'Soap harp',only:1,need:1,gang:6,peel:9,min:.05,w:0,dens:.5,gain:.55,rate:1,rub:2.1,hi:.35,speed:.85}];
-/* a tool comes with the sixth toy of its collection. only: 1 cuts, 2 peels */
+ {n:'Rose peeler',len:3,pn:'Rose peeler',only:2,peel:.45,one:1,min:.08,w:0,dens:.5,gain:.62,rate:.85,rub:1.8,hi:.35,speed:1},
+ {n:'Soap harp',len:3,pn:'Soap harp',only:1,gang:6,peel:9,min:.05,w:0,dens:.5,gain:.55,rate:1,rub:2.1,hi:.35,speed:.85}];
+/* need: k would hold a tool back until the sixth toy of collection k, for now every tool is open. only: 1 cuts, 2 peels */
 const has=i=>CUT[i].need===undefined||owned(CUT[i].need)>=6,fits=(i,t)=>!CUT[i].only||(CUT[i].only===2)===(t===2),slot=t=>t===2?'peel':'knife',hand=t=>{const i=save[slot(t)]|0;return CUT[i]&&fits(i,t)&&has(i)?i:0};
 {const add=(c,b,h,off)=>{c.g=new T.Group();c.b=b;c.h=h;c.off=off;c.g.add(b);if(h)c.g.add(h);knife.add(c.g)};
  {const mt=metal(katana,.17);mt.metalness=.72;mt.envMapIntensity=1.5;
