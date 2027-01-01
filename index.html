@@ -156,7 +156,7 @@ const SOAPS=[
  {n:'Butter',end:'A pancake was flipping',skin:'#ffeb9c',c:['#fff0b4','#c9742b','#f8cf86','#363d5c','#ffffff'],g:'#5f72c9',ink:'#ffffff',
   f:{label:'Cool, silky butter',v:'butter',soft:1,ruf:.02,top:[.26,-5,0,0],t1:[.003,5,0,0],t2:[0,0,0,0],rough:.3,env:.5,speed:1.15,grip:13,snap:0,crumb:0,cs:1,bounce:.06,fric:12,sq:.2,den:14,gain:0.6,clk:1.3,thk:[.7,1.1],rub:[430,900,1.5,0.04]}},
  {n:'Melon',end:'A sailboat was rocking',skin:'#35843f',c:['#ff6a5c','#fff7e8','#ffd15c','#2a8fa9','#6d3322'],g:'#f6e58d',ink:'#1f4d2a',
-  f:{label:'Crisp, juicy melon',v:'melon',cut:[2,1.19,1.79],top:[1.55,-4,1.3,1.95],shell:.1,t1:[.006,13,0,0],t2:[0,0,0,.05],rough:.38,env:.55,speed:.95,grip:18,snap:.018,crumb:.4,cs:1,bounce:.16,fric:8,sq:.06,den:19,gain:0.66,clk:1.3,thk:[.85,1.1],rub:[520,1300,0.45,0.15]}},
+  f:{label:'Crisp, juicy melon',v:'melon',cut:[2,1.19,1.79],top:[1.55,-4,1.3,1.95],shell:.1,t1:[.006,13,0,0],t2:[0,0,0,.05],rough:.38,env:.55,speed:.95,grip:18,snap:.018,crumb:.4,cs:1,bounce:.16,fric:8,sq:.06,den:16,gain:0.85,clk:1.1,thk:[.95,1],rub:[620,1700,0.55,0.15]}},
  {n:'Jewel',end:'A treasure chest was opening',skin:'#0f9d63',c:['#14a066','#8c4a20','#ffd05a','#3a1c0e','#fff4bd'],g:'#d9a93a',ink:'#123f2c',
   f:{label:'Crystals in soft gel',v:'jewel',cut:[1,2.2,0],top:[.75,-2,.85,0],t1:[.003,3,4.2,.3],t2:[1,.16,1,0],rough:.1,env:1.1,speed:.85,grip:10,snap:.004,crumb:.15,cs:.9,bounce:.36,fric:5,sq:.7,den:44,gain:0.55,clk:1.3,thk:[.9,.9],rub:[420,1400,0.5,0.1]}},
  {n:'Opal',end:'A jellyfish was drifting',skin:'#d9cbe6',c:['#cbbdf0','#6a55cf','#f39cc2','#57bccb','#33285e'],g:'#1d2340',ink:'#ffffff',
@@ -276,7 +276,7 @@ const S={ctx:null,ask:-1e9,lock:0,seenT:-1,seenN:0,tries:0,
   G.egg=()=>[many(14,ticks(4,.055,1200,2000,480,.5,1.55)),many(8,ticks(6,.11,950,1600,520,.36,1.5)),many(8,ticks(2,.02,800,1300,260,.3,.7)),many(6,ticks(9,.075,800,1500,360,.36,1))];
   G.leaf=()=>[many(10,riffle(34,48,.17,270,.4,3.2)),many(8,riffle(24,34,.2,230,.28,3.6)),many(8,riffle(40,60,.07,320,.4,.9)),many(4,riffle(50,64,.09,300,.45,1.6))];
   G.butter=()=>[many(8,slide([360,680,400],.9,.34,1.5)),many(8,slide([320,540,340],.9,.42,1.7)),many(8,thud(90,150,36,1.6,.06))];
-  G.melon=()=>[many(10,slide([560,1400,440],.2,.17,1.05,gate(13,24,.88),drops(4,420,860,.5))),many(8,slide([420,880,380],.26,.22,1,gate(10,17,.7),drops(3,380,700,.55))),many(8,slide([760,280],.35,.12,.8,null,drops(2,240,420,.5))),many(6,ticks(8,.06,520,980,210,.26,1.1))];
+  G.melon=()=>[[...many(8,slide([1250,820,560],.42,.24,1.15,D=>{const r=rnd(28,42),p=rnd(3);return t=>Math.exp(-t*11)*1.5*(.62+.38*Math.abs(sin(Math.PI*r*t+p)))})),...many(6,riffle(36,50,.13,200,.33,2.9))],[...many(5,slide([900,1150,520],.5,.3,1.1,D=>{const r=rnd(28,42),p=rnd(3);return t=>Math.exp(-t*11)*1.5*(.62+.38*Math.abs(sin(Math.PI*r*t+p)))})),...many(4,ticks(8,.13,700,1200,240,.3,1.2))],many(8,slide([640,300],.7,.13,.9)),many(6,crack(560,.14,.035))];
   G.jewel=()=>[[...many(3,wob(280,420,.1,.5)),...many(9,ticks(6,.08,1600,2500,280,.75,1.2))],[...many(3,wob(260,380,.12,.5)),...many(5,ticks(5,.1,1500,2300,300,.7,1.2))],many(8,thud(200,330,30,1,.1))];
   G.opal=()=>[many(10,slide([460,860,1180],.075,.21,.5)),many(8,slide([420,720,940],.09,.26,.6)),many(8,thud(240,380,60,1,.15))];
   G.mochi=()=>[[...many(8,plop(250,400,.13,1)),...many(4,slide([320,640,360],.3,.28,1.2,gate(6,10,.85)))],many(8,slide([280,520,300],.35,.32,1.4,gate(5,8,.75))),many(8,plop(90,140,.15,.8))];
@@ -290,6 +290,10 @@ const S={ctx:null,ask:-1e9,lock:0,seenT:-1,seenN:0,tries:0,
   G.coco=()=>[[...many(9,slide([420,700,520],.5,.16,1.25,gate(74,98,.92))),...many(6,crack(540,.13,.045))],many(8,slide([900,1300,800],.8,.2,.7,gate(60,84,.8))),many(8,thud(430,610,40,.6,.12)),many(6,crack(460,.12,.05))];
   G.squish=()=>[[...many(7,slide([210,390,190],.5,.4,1.7)),...many(5,plop(95,150,.2,.8))],many(8,slide([170,300,160],.55,.46,1.8)),many(8,plop(65,100,.18,.8))];
   [this.crk,this.soft,this.clk,this.hit]=G[F.v]();
+  /* three round pops for the toys that are put together, a warm puff when they become one, a small tap for the shelf */
+  if(!this.pops){this.pops=[185,220,262].map(a=>{const n=lpn(.1);return mk(.17,t=>at(t,.007)*Math.min(1,(.17-t)*50)*exp(-t*24)*(.85*sin(TAU*(a*t+a*2.6*t*t))+n()*.9*exp(-t*70)))});
+   const p=lpn(.055),q=lpn(.03);this.puff=mk(.5,t=>at(t,.03)*Math.min(1,(.5-t)*12)*(exp(-t*9)*p()*3.4+exp(-t*12)*(.5*sin(TAU*(118*t-44*t*t))+q()*1.4)));
+   const w=lpn(.2);this.tap=mk(.06,t=>at(t,.0015)*exp(-t*105)*(.6*sin(TAU*540*t)+w()*.9))}
   this.pat={ice:()=>many(8,click(900,1500,130,.3,.6,.25)),salt:()=>many(8,click(1300,2100,170,.25,.6,.35)),chalk:()=>many(8,click(800,1300,120,.35,.6,.3))}[F.v]?.()},
  play(b,g,r=1,pan=0,dt=0){const x=this.ctx;if(!b||!this.live())return;const s=x.createBufferSource(),v=x.createGain();s.buffer=b;s.playbackRate.value=r;v.gain.value=g;s.connect(v);let o=v;
   if(x.createStereoPanner){o=x.createStereoPanner();o.pan.value=clamp(pan,-1,1);v.connect(o)}o.connect(this.mild?this.lo:this.out);o.connect(this.wet);s.start(x.currentTime+dt)},
@@ -516,10 +520,14 @@ vec3 soapCol(vec3 p,float px){float hz=smoothstep(4e-4,0.,fwidth(p.y));
   float pn=min(max(max(abs(u.x)-.6-.4*(u.y+.4),u.y+.4),el(u-vec2(0,-.4),vec2(.72,.3))),seg(u,vec2(.55,-.46),vec2(1.12,-.32))-.05);
   c=mix(c,uC[1]*.62,fl(pc-.022));c=mix(c,uC[2],fl(pc));c=mix(c,uC[1],fl(tp+.035));c=mix(c,uC[1]*.78,fl(max(length((v-vec2(.12,.02*e))/vec2(1.,e*2.2))-.12,tp+.05))*.55);c=mix(c,uC[4]*vec3(1.,.93,.55),fl(max(abs(v.x+.05),abs(v.y-.03)*1.6)-.09));
   c=mix(c,uC[4],fl(pn-.022)*.5);c=mix(c,uC[3],fl(pn));c=mix(c,uC[3]*2.2,fl(max(abs(u.y+.425)-.016,abs(u.x)-.58)));}
- else if(uKind==19){for(int i=0;i<9;i++){float f=float(i),a=.35+f*.31;vec2 s=vec2(cos(a)*1.08,-.5+sin(a)*1.12),z=ro(1.57-a)*(q-s);c=mix(c,vec3(.16,.06,.05),fl(el(z,vec2(.032,.06))));}
-  float sw=sin(t);vec2 u=dq(0.)-vec2(0,-.4+.04*sin(t+1.)),v=ro(.17*sw)*u;c=mix(c,uC[3]*1.25,fl(max(q.y+.36-.05*sin(q.x*5.+t),abs(q.x)-1.2)));
+ else if(uKind==19){vec2 g=vec2(1.08,1.12);
+#ifndef FILM
+  float e=p.z-1.8;g=vec2(1.392*sqrt(max(0.,1.-e*e/3.204))-.312,1.8135*sqrt(max(0.,1.-e*e/3.8025))-.694);
+#endif
+  c*=.95+.09*ns(p*vec3(11.,11.,5.));for(int i=0;i<9;i++){float f=float(i),a=.35+f*.31;vec2 s=vec2(cos(a)*g.x,-.5+sin(a)*g.y),z=ro(1.57-a)*(q-s);float k=step(.3,g.y);c=mix(c,vec3(.022,.009,.009),fl(el(z,vec2(.036,.062)))*k);c=mix(c,vec3(1.),fl(el(z-vec2(-.012,.016),vec2(.007,.016)))*k*.7);}
+  float sw=sin(t);vec2 u=dq(0.)-vec2(0,-.49+.04*sin(t+1.)),v=ro(.17*sw)*u;c=mix(c,uC[3]*1.25,fl(q.y+.45-.05*sin(q.x*5.+t)));
   c=mix(c,uC[4],fl(seg(v,vec2(0,.05),vec2(0,.86))-.02));c=mix(c,uC[1],fl(tri(v,vec2(.05,.2),vec2(.05,.84),vec2(.5,.2))-.015));c=mix(c,uC[2],fl(tri(v,vec2(-.05,.2),vec2(-.05,.7),vec2(-.38,.2))-.015));c=mix(c,uC[2],fl(tri(v,vec2(0,.86),vec2(0,.98),vec2(.17,.92))));
-  float hl=max(max(abs(v.x)-.5-.45*v.y,v.y-.1),-v.y-.16);c=mix(c,uC[4],fl(hl-.02));c=mix(c,uC[1],fl(max(abs(v.y-.045)-.022,hl)));c=mix(c,uC[3],fl(max(q.y+.53-.05*sin(q.x*4.4-t+1.5),abs(q.x)-1.2)));c=mix(c,uC[1],fl(max(abs(q.y+.53-.05*sin(q.x*4.4-t+1.5))-.013,abs(q.x)-1.2))*.8);}
+  float hl=max(max(abs(v.x)-.5-.45*v.y,v.y-.1),-v.y-.16);c=mix(c,uC[4],fl(hl-.02));c=mix(c,uC[1],fl(max(abs(v.y-.045)-.022,hl)));c=mix(c,uC[3],fl(q.y+.62-.05*sin(q.x*4.4-t+1.5)));c=mix(c,uC[1],fl(abs(q.y+.62-.05*sin(q.x*4.4-t+1.5))-.013)*.8);}
  else if(uKind==20){float k=.5-.5*cos(t*.5),ly=-.08+.4*k;vec2 u=dq(0.)-vec2(0,-.06);float a=atan(u.x,u.y+.12);c=mix(c,uC[4],smoothstep(.1,.6,sin(a*11.+t*.5))*smoothstep(1.15,.25,length(u+vec2(0,.12)))*step(-.1,u.y)*k*.6);
   c=mix(c,uC[4],fl(max(abs(u.x)-.47,max(-.2-u.y,u.y-ly-.03))));for(int i=0;i<7;i++){float f=float(i)-3.;c=mix(c,mod(f+4.,2.)<.5?uC[2]:uC[2]*.8,fl(length(u-vec2(f*.135,-.07+.05*cos(f)+.1*k*(1.-abs(f)*.25)))-.085)*step(.02,k));}
   vec2 b=abs(u-vec2(0,-.36))-vec2(.5,.24);float bx=length(max(b,0.))-.04,ld=max(el(u-vec2(0,ly),vec2(.56,.36)),ly-u.y);
@@ -619,7 +627,7 @@ vec3 soapCol(vec3 p,float px){float hz=smoothstep(4e-4,0.,fwidth(p.y));
  c=mix(c,vec3(1.,.968,.9),smoothstep(.15+px,.15-px,sd));}
  if(uKind==17)sk=leaf(p.y-.004);
  if(uKind==18){sk*=.96+.08*ns(p*vec3(2.,9.,1.1));sk=mix(sk,sk*vec3(1.,.77,.28),smoothstep(1.5,1.64,p.y));}
- if(uKind==19){float s=sin(atan(p.x,p.y-.1)*8.5+2.6*ns(p*vec3(2.6,2.6,4.2)));sk=mix(uSkin*.5,uSkin*1.15+vec3(.12,.17,.03),smoothstep(-.35,.45,s))*(.94+.1*m);c=mix(c,vec3(.9,.95,.72),smoothstep(.155+px,.155-px,sd));c=mix(c,uC[0]*1.12,smoothstep(.2,.155,sd)*step(.155,sd)*.5);}
+ if(uKind==19){float s=sin(atan(p.x,p.y-.1)*8.5+2.6*ns(p*vec3(2.6,2.6,4.2)));sk=mix(uSkin*.5,uSkin*1.15+vec3(.12,.17,.03),smoothstep(-.35,.45,s))*(.94+.1*m);c=mix(c,vec3(.9,.95,.72),smoothstep(.155+px,.155-px,sd));}
  if(uKind==21){float a=dot(normalize(vV),vec3(.7,.55,.65))*7.+ns(p*1.7)*3.2+p.y*.8;sk=uSkin*(.72+.36*cos(vec3(0.,2.1,4.2)+a));}
  if(uKind==22){vec3 g=p*6.4,i=floor(g);float h=h3(i+5.1);vec3 o=(vec3(h3(i+7.3),h3(i+19.1),h3(i+31.7))-.5)*.5;sk=mix(sk,vec3(.09,.075,.08),step(.7,h)*smoothstep(.3,.24,length((g-i-.5-o)*vec3(1.,1.3,1.+h))));sk*=.97+.05*ns(p*3.);c=mix(c,uSkin,smoothstep(.17+px,.17-px,sd));}
  if(uKind==23)sk=wax(p);
@@ -1263,10 +1271,10 @@ function startMix(i){const{to,fresh}=merge(i),k=to/SET|0,done=fresh&&owned(k)>=S
 function endMix(){const m=mix;if(!m||m.t<2.4)return;mix=null;for(const g of[m.three[0],m.n])g.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}});mixS.remove(...m.three,m.n);scene.add(fx);fx.visible=false;$('mix').hidden=true;document.body.classList.remove('mixing');
  if(m.open)album((m.to/SET|0)+1);else album(m.to/SET|0,m.to)}
 function stepMix(dt,now){const m=mix,t=m.t+=dt,u=clamp((t-.5)/1.5,0,1),th=Math.tan(Math.PI/12);mixC.aspect=innerWidth/innerHeight;mixC.position.set(0,0,Math.max(2.5/th,1.62/(th*mixC.aspect)));mixC.updateProjectionMatrix();mixC.updateMatrixWorld();fx.visible=false;
- if(t<2){if(m.rung<3&&t>m.rung*.1){S.play(S.pick(S.soft),.35,.8+.15*m.rung);m.rung++}else if(m.rung>2&&m.rung<6&&t>.95+(m.rung-3)*.32){S.note([392,494,587][m.rung-3],.05);m.rung++}
+ if(t<2){if(m.rung<3&&t>m.rung*.1){S.play((S.pops||[])[m.rung],.34);m.rung++}else if(m.rung>2&&m.rung<6&&t>.95+(m.rung-3)*.32){S.note([392,494,587][m.rung-3],.05);m.rung++}
   m.three.forEach((o,j)=>{const p=clamp((t-j*.1)/.4,0,1),an=j*2.0944+.5*t+7.5*u*u*u,r=1.02*(1-Math.pow(u,2.4));o.position.set(Math.sin(an)*r,MIXY+Math.cos(an)*r,0);o.rotation.set(.2,-.25+.45*Math.sin(t*2.2+j)+6.283*u*u*u,0);o.scale.setScalar(Math.max(.001,.46*overshoot(p)*(1-.3*u*u)));if(Math.random()<dt*34*u)ember(o.position.x+rnd(-.2,.2),o.position.y+rnd(-.1,.3),rnd(-.7,.7),rnd(.3,1),.16)});
   for(const q of m.hot){const e=u*u;q.color.copy(q.my).lerp(FIRE[1],.9*e);q.emissive.copy(FIRE[1]);q.emissiveIntensity=1.1*e*e}blaze.visible=u>.35;blaze.position.set(0,MIXY,-1);blaze.material.color.copy(FIRE[0]);blaze.material.opacity=.75*clamp((u-.35)/.65,0,1);blaze.scale.setScalar(1.2+1.8*u)}
- else{const v=t-2,T0=TIER[m.to];if(!m.n.visible){m.n.visible=true;for(const o of m.three)o.visible=false;for(let i=0;i<34;i++)ember(0,MIXY,rnd(6.283),rnd(1.2,3.4),.2);buzz([10,40,20]);S.play(S.pick(S.soft),.6*F.gain,.8);[523,659,784,1047,...[[],[1319],[1319,1568],[1319,1568,2093],[1319,1568,2093,2637,3136]][T0]].forEach((f,i)=>S.note(f,.13,.05+i*.085))}
+ else{const v=t-2,T0=TIER[m.to];if(!m.n.visible){m.n.visible=true;for(const o of m.three)o.visible=false;for(let i=0;i<34;i++)ember(0,MIXY,rnd(6.283),rnd(1.2,3.4),.2);buzz([10,40,20]);S.play(S.puff,.5);[523,659,784,1047,...[[],[1319],[1319,1568],[1319,1568,2093],[1319,1568,2093,2637,3136]][T0]].forEach((f,i)=>S.note(f,.13,.05+i*.085))}
   m.n.position.set(0,MIXY,0);m.n.scale.setScalar(Math.max(.001,.86*overshoot(clamp(v/.5,0,1))));m.n.rotation.set(.18,(1-Math.pow(1-clamp(v/1.7,0,1),2.4))*6.283-.3+.3*Math.sin(v*.8),0);shine(m.n.position,.8,clamp(v/.45,0,1),now/1000,false,m.to,mixC);
   const f=clamp(v/.55,0,1);blaze.visible=f<1;blaze.position.z=1.2;blaze.material.color.set('#ffffff');blaze.material.opacity=(1-f)*(1-f);blaze.scale.setScalar(3+6*f);if(v>.4)$('mix').className='on'}
  for(const o of embers)if(o.l>0){o.l-=dt;const q=Math.max(0,o.l/o.L);o.vx*=1-1.6*dt;o.vy+=(.7-o.vy)*1.6*dt;o.position.x+=o.vx*dt;o.position.y+=o.vy*dt;o.scale.setScalar(o.s*(.35+.65*q));o.material.opacity=Math.min(1,q*2);o.visible=o.l>0}
@@ -1546,7 +1554,7 @@ const pics=[],toyPic=i=>{const n=200,sc=new T.Scene();sc.environment=scene.envir
 const shelves=()=>{let k=1;while(k*SHELF<SOAPS.length&&SOAPS.some((_,i)=>crew(i)===k&&can(i)))k++;return k},opens=k=>SOAPS.some((_,i)=>crew(i)===k+1&&!(save.seen||[]).includes(i)),can=i=>i<SHELF||owned(crew(i)-1)>=SET||i===cur||save.done.includes(i)||(save.seen||[]).includes(i);
 let shown_=0;const shut=()=>$('album').hidden=true,after=()=>SOAPS.map((_,j)=>(cur+1+j)%SOAPS.length).find(i=>!save.done.includes(i)&&can(i));
 const el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e},known=i=>i===cur||save.done.includes(i)||(save.seen||[]).includes(i),bars8=k=>Array.from({length:SHELF},(_,i)=>k*SHELF+i),kin=k=>TOYS.map((_,i)=>i).filter(i=>(i/SET|0)===k).sort((a,b)=>TIER[a]-TIER[b]),cap=t=>t[0].toUpperCase()+t.slice(1);
-const soapIn=(p,i,s,r)=>{const dn=save.done.includes(i),op=known(i);later(p,dn?faces:op?bars:wraps,i,dn?thumb:op?whole:parcel,s,r)},toyIn=(p,i,s,r)=>later(p,pics,i,toyPic,s,r),tock=()=>S.play(S.pick(S.clk),.12,1.2);
+const soapIn=(p,i,s,r)=>{const dn=save.done.includes(i),op=known(i);later(p,dn?faces:op?bars:wraps,i,dn?thumb:op?whole:parcel,s,r)},toyIn=(p,i,s,r)=>later(p,pics,i,toyPic,s,r),tock=()=>S.play(S.tap,.16);
 /* the soap for the big button: on the page of a collection it is always one of that collection */
 function plan(k){const D=save.done,ring=SOAPS.map((_,j)=>(cur+1+j)%SOAPS.length),busy=!st.over&&st.got.some(Boolean),fresh=SOAPS.map((_,i)=>i).filter(i=>known(i)&&!D.includes(i)),first=fresh.some(i=>i<SHELF)?-1:ring.find(i=>i<SHELF&&!D.includes(i))??-1,
  wrapped=i=>!known(i)&&(i===first||i>=SHELF&&can(i)),lack=Array.from({length:shelves()},(_,i)=>i).reverse().find(q=>owned(q)<SET),mine=i=>crew(i)===k;
